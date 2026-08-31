@@ -1,6 +1,6 @@
 `F6cf`!Codec changelog`!`f
 
-`F999Customer-facing what's-new feed - newest first`f
+`F999Customer-facing what's-new feed, newest first`f
 
 -
 

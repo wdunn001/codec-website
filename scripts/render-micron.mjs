@@ -173,7 +173,7 @@ async function main() {
 
   let changelogPage = pageHeader({
     title: "Codec changelog",
-    meta: "Customer-facing what's-new feed - newest first",
+    meta: "Customer-facing what's-new feed, newest first",
   });
   for (const entry of changelogSorted) {
     changelogPage += paraInline(link(entry.fm.title, `/page/codecai/changelog/${entry.slug}.mu`) + `  ${entry.fm.date}`);
