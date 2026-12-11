@@ -58,7 +58,7 @@ read_whole_file("qwen2.json", &json, &json_len); /* your code */
 /* Constant-time SHA-256 verification, panic if it doesn't match. */
 codec_status_t st = codec_map_verify_sha256(
     json, json_len,
-    "sha256:887311099cdc09e7022001a01fa1da396750d669b7ed2c242a000b9badd09791"
+    "sha256:62c2f94fcbdb9b49d51632314e64aa65894496bc39751cb90866049657a262ad"
 );
 if (st != CODEC_OK) { fprintf(stderr, "map hash mismatch\n"); return 1; }
 
@@ -180,7 +180,7 @@ cmake -S . -B build \
   -DCODEC_WITH_BPE_ENCODER=OFF
 ```
 
-The decode-side API surface (Detokenizer, ToolWatcher, stream decoders, frame codec, compression, safety-policy) is unchanged. The public-API symbols for the dropped surface still link (`codec_bpe_encoder_new` / `codec_bpe_encode` / `codec_translator_new` / `codec_translator_translate` / `codec_pretok_run_program` and friends return `CODEC_ERR_NOT_BUILT` consistently), so consumer code doesn't need any `#ifdef` guards.
+The decode-side API surface (Detokenizer, ToolWatcher, stream decoders, frame codec, compression, safety-policy) is unchanged. The public-API symbols for the dropped surface still link (`codec_bpe_encoder_new` / `codec_bpe_encode` / `codec_translator_new` / `codec_translator_translate` / `codec_pretok_run_program` and friends return `CODEC_ERR_NOT_BUILT` consistently). Consumer code needs no `#ifdef` guards.
 
 | Build | `libcodec.a` size (x86-64 Release) |
 |---|---|
