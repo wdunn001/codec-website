@@ -12,6 +12,8 @@ const {
   description = "Codec is a wire format for computer-to-computer AI traffic. Skip JSON, send token IDs as bytes.",
   canonical = Astro.url.href,
 } = Astro.props;
+
+const openpanelClientId = import.meta.env.PUBLIC_OPENPANEL_CLIENT_ID;
 ---
 <!doctype html>
 <html lang="en">
@@ -31,6 +33,20 @@ const {
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content="/codec.svg" />
     <meta name="twitter:card" content="summary_large_image" />
+
+    {openpanelClientId && (
+      <script is:inline define:vars={{ apiUrl: "https://panel.quasarke.net/api", clientId: openpanelClientId }}>
+        window.op=window.op||function(){var n=[];return new Proxy(function(){arguments.length&&n.push([].slice.call(arguments))},{get:function(t,r){return"q"===r?n:function(){n.push([r].concat([].slice.call(arguments)))}},has:function(t,r){return"q"===r}})}();
+        window.op('init', {
+          apiUrl: apiUrl,
+          clientId: clientId,
+          trackScreenViews: true,
+          trackOutgoingLinks: true,
+          trackAttributes: true,
+        });
+      </script>
+      <script src="https://panel.quasarke.net/op1.js" defer async></script>
+    )}
   </head>
   <body>
     <header class="site-header">

@@ -8,7 +8,11 @@ WORKDIR /src
 COPY package.json package-lock.json* ./
 RUN npm ci --no-audit --no-fund
 
-# Build the static site
+# Build the static site. PUBLIC_OPENPANEL_CLIENT_ID is baked in at build time
+# (Astro inlines import.meta.env.PUBLIC_* into the static output); it is not
+# a runtime container env var.
+ARG PUBLIC_OPENPANEL_CLIENT_ID=""
+ENV PUBLIC_OPENPANEL_CLIENT_ID=$PUBLIC_OPENPANEL_CLIENT_ID
 COPY . .
 RUN npm run build
 
